@@ -1,0 +1,1010 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f9e5e9">
+<title>A Little Universe for Zavier ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Parisienne&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink:#d987a2;
+  --deep:#99566f;
+  --cream:#fffaf5;
+  --light:#f9e9ec;
+  --text:#795461;
+}
+
+* {box-sizing:border-box}
+
+html {scroll-behavior:smooth}
+
+body {
+  margin:0;
+  background:#fff8f5;
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+button {font-family:inherit;cursor:pointer}
+
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:
+    radial-gradient(circle at 10% 10%,#f8dfe7 0,transparent 35%),
+    radial-gradient(circle at 90% 70%,#fbe8dc 0,transparent 35%);
+}
+
+.top {
+  text-align:center;
+  padding:22px 12px 10px;
+}
+
+.brand {
+  font-family:'Parisienne',cursive;
+  font-size:30px;
+  color:var(--deep);
+}
+
+.top small {
+  letter-spacing:3px;
+  font-size:9px;
+  text-transform:uppercase;
+  color:#b68b99;
+}
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  justify-content:center;
+  gap:7px;
+  padding:12px 5px;
+  background:#fff8f1e8;
+  backdrop-filter:blur(14px);
+  border-block:1px solid #f3e0e3;
+  overflow-x:auto;
+}
+
+nav button {
+  flex-shrink:0;
+  border:1px solid #f0dce2;
+  background:#fffaf7;
+  border-radius:30px;
+  padding:9px 13px;
+  font-size:11px;
+  color:#936477;
+}
+
+nav button.active {
+  background:#d987a2;
+  color:white;
+  border-color:#d987a2;
+}
+
+main {
+  max-width:650px;
+  padding:15px;
+  margin:auto;
+}
+
+.page {
+  display:none;
+  animation:appear .6s ease;
+}
+
+.page.active {display:block}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:65px 20px;
+  border-radius:30px;
+  background:linear-gradient(145deg,#f8dce5,#fff0e8,#f4dce8);
+  border:1px solid white;
+  box-shadow:0 15px 45px #c88ca51c;
+}
+
+.hero:before,.hero:after {
+  content:"✿";
+  position:absolute;
+  font-size:75px;
+  color:#ffffff70;
+}
+
+.hero:before {top:10px;left:12px}
+.hero:after {bottom:5px;right:15px}
+
+.eyebrow {
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:#a66f83;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:43px;
+  line-height:1.25;
+  font-weight:500;
+  color:#92536b;
+  margin:22px 0 12px;
+}
+
+.script {
+  font-family:'Parisienne',cursive;
+  font-size:38px;
+  color:#bd718e;
+}
+
+.hero p {
+  font-size:13px;
+  line-height:1.9;
+  max-width:370px;
+  margin:15px auto 25px;
+}
+
+.primary {
+  border:0;
+  border-radius:30px;
+  background:#b96f8b;
+  color:white;
+  padding:14px 23px;
+  box-shadow:0 6px 18px #bd718e40;
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+.primary:active {transform:scale(.96)}
+
+.card {
+  background:#fffdfb;
+  border:1px solid #f0e1e3;
+  border-radius:23px;
+  padding:23px 20px;
+  margin:18px 0;
+  box-shadow:0 9px 30px #b77e8d12;
+}
+
+.center {text-align:center}
+
+.heading {
+  text-align:center;
+  padding:20px 5px 10px;
+}
+
+.heading h2 {
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+  font-size:29px;
+  color:#9b5e74;
+  margin:8px 0;
+}
+
+.heading p {
+  font-size:12px;
+  color:#ad8a95;
+}
+
+.line {
+  width:55px;
+  height:1px;
+  background:#d99bb0;
+  margin:15px auto;
+}
+
+p {
+  line-height:1.9;
+  font-size:13px;
+}
+
+.muted {color:#ad8c98}
+
+.envelope {
+  font-size:83px;
+  border:0;
+  background:transparent;
+  transition:.3s;
+}
+
+.envelope:active {transform:scale(.9)}
+
+.letter {
+  display:none;
+  background:#fff4f1;
+  border:1px solid #f4dce1;
+  border-radius:18px;
+  padding:20px;
+  text-align:left;
+  line-height:2;
+  margin-top:15px;
+  animation:appear .6s;
+}
+
+.letter.open {display:block}
+
+.letter h3 {
+  font-family:'Parisienne',cursive;
+  font-size:32px;
+  font-weight:400;
+  color:#b46c88;
+}
+
+.reasons {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.reason {
+  padding:20px 12px;
+  background:#fff2f3;
+  border:1px solid #f4dce2;
+  border-radius:18px;
+  text-align:center;
+}
+
+.reason span {font-size:28px}
+
+.reason h3 {
+  font-family:'Playfair Display',serif;
+  font-size:15px;
+  color:#9b6076;
+  margin:10px 0 5px;
+}
+
+.reason p {font-size:11px;margin:0}
+
+.memory {
+  border:1px dashed #dba6b7;
+  background:#fff4f5;
+  padding:30px 15px;
+  border-radius:20px;
+  text-align:center;
+  margin:12px 0;
+}
+
+.memory .emoji {font-size:40px}
+
+.memory input {
+  max-width:100%;
+  margin-top:15px;
+}
+
+.photo {
+  width:100%;
+  max-height:340px;
+  object-fit:cover;
+  border-radius:15px;
+  margin-top:12px;
+}
+
+.promise {
+  display:flex;
+  gap:13px;
+  align-items:flex-start;
+  background:#fff3f4;
+  padding:15px;
+  border-radius:15px;
+  margin:10px 0;
+}
+
+.promise span {font-size:22px}
+
+.promise p {margin:0}
+
+.game {
+  height:290px;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(150deg,#fff0f3,#f9e2ed);
+  border:1px dashed #dba2b6;
+  border-radius:20px;
+  margin:15px 0;
+}
+
+.fall {
+  position:absolute;
+  top:-40px;
+  font-size:31px;
+  animation:fall 2.8s linear forwards;
+  cursor:pointer;
+}
+
+@keyframes fall {
+  to {transform:translateY(340px) rotate(120deg);opacity:.2}
+}
+
+input,textarea {
+  width:100%;
+  padding:13px;
+  border:1px solid #eac9d3;
+  background:#fffaf8;
+  border-radius:13px;
+  color:#795461;
+  font-family:inherit;
+  font-size:13px;
+  margin:8px 0;
+}
+
+textarea {min-height:100px}
+
+.quiz-answer {
+  display:block;
+  width:100%;
+  padding:13px;
+  margin:9px 0;
+  border-radius:14px;
+  border:1px solid #eccbd6;
+  background:#fff7f5;
+  color:#88596b;
+}
+
+.quiz-answer:disabled {opacity:.65}
+
+.secret {
+  display:none;
+  background:#fff0f3;
+  border-radius:18px;
+  padding:22px;
+  animation:appear .6s;
+}
+
+.secret.open {display:block}
+
+.music {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.music button {
+  border:0;
+  background:#d987a2;
+  color:white;
+  border-radius:50%;
+  width:53px;
+  height:53px;
+  font-size:19px;
+}
+
+.bars {
+  display:flex;
+  align-items:center;
+  gap:4px;
+  height:28px;
+}
+
+.bars i {
+  display:block;
+  width:4px;
+  height:8px;
+  border-radius:5px;
+  background:#d987a2;
+}
+
+.bars.playing i {animation:wave .5s infinite alternate}
+.bars i:nth-child(2){animation-delay:.2s}
+.bars i:nth-child(3){animation-delay:.4s}
+.bars i:nth-child(4){animation-delay:.1s}
+
+@keyframes wave {
+  to {height:25px}
+}
+
+footer {
+  text-align:center;
+  padding:35px 10px;
+  color:#ae8493;
+  font-family:'Parisienne',cursive;
+  font-size:25px;
+}
+
+.floating {
+  position:fixed;
+  pointer-events:none;
+  z-index:99;
+  bottom:-30px;
+  animation:up 6s linear forwards;
+}
+
+@keyframes up {
+  to {transform:translateY(-110vh) rotate(60deg);opacity:0}
+}
+
+@media(max-width:390px) {
+  .hero h1 {font-size:35px}
+  .reasons {gap:8px}
+  .reason {padding:15px 8px}
+  nav button {padding:8px 10px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+  <div class="brand">a little universe ♡</div>
+  <small>made with love, just for you</small>
+</div>
+
+<nav>
+  <button class="active" onclick="go('home',this)">Home</button>
+  <button onclick="go('letter',this)">Letter</button>
+  <button onclick="go('reasons',this)">Reasons</button>
+  <button onclick="go('memories',this)">Memories</button>
+  <button onclick="go('promises',this)">Promises</button>
+  <button onclick="go('games',this)">Games</button>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="eyebrow">a special place for someone special</div>
+    <h1>To my dearest<br>Zavier</h1>
+    <div class="script">my favorite person ♡</div>
+    <p>
+      If I could turn all my feelings into a place,
+      I think it would look a little like this.
+      Welcome to our little universe, sayang.
+    </p>
+    <button class="primary" onclick="go('letter')">
+      OPEN YOUR LETTER ♡
+    </button>
+  </div>
+
+  <div class="card center">
+    <div style="font-size:35px">🌷</div>
+    <h2 style="font-family:'Playfair Display',serif;color:#a5687e">
+      A little reminder
+    </h2>
+    <p>
+      You don't have to be perfect to be loved.
+      You don't have to have everything figured out.
+      I hope you always remember how special you are.
+    </p>
+    <div class="line"></div>
+    <div class="script">I'm glad it's you.</div>
+  </div>
+
+  <div class="card center">
+    <p class="eyebrow">a tiny piece of my heart</p>
+    <div style="font-size:45px">💌</div>
+    <p>There's something I've been wanting to tell you...</p>
+    <button class="primary" onclick="go('letter')">Read my letter</button>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="page" id="letter">
+  <div class="heading">
+    <div class="eyebrow">written from my heart</div>
+    <h2>A letter for you</h2>
+    <p>Something I hope you'll read slowly.</p>
+  </div>
+
+  <div class="card center">
+    <p>Tap the little envelope below ♡</p>
+    <button class="envelope" onclick="toggleLetter()">💌</button>
+
+    <div class="letter" id="loveLetter">
+      <h3>Dear Zavier,</h3>
+
+      <p>
+        Hi, sayang.
+        <br><br>
+        I don't always know how to put my feelings
+        into words, but I hope this little website
+        can tell you some of the things I sometimes
+        find difficult to say.
+        <br><br>
+        Out of all the ordinary days, I'm grateful
+        for the ones that have you in them.
+        Even the smallest conversations and
+        simplest moments can mean so much to me.
+        <br><br>
+        I hope you never feel like you have to
+        pretend to be someone else around me.
+        You can be happy, tired, silly, quiet,
+        or anything in between.
+        <br><br>
+        I want to keep learning about you,
+        listening to your stories, supporting
+        your dreams, and making more memories
+        together.
+        <br><br>
+        Thank you for being you.
+        Thank you for being my sayang.
+        <br><br>
+        No matter how many pages I write,
+        there will always be more love
+        than words can hold.
+      </p>
+
+      <div class="script">Always yours, with love ♡</div>
+    </div>
+  </div>
+</section>
+
+<!-- REASONS -->
+<section class="page" id="reasons">
+  <div class="heading">
+    <div class="eyebrow">little things that matter</div>
+    <h2>Reasons I adore you</h2>
+    <p>It's the little things, always.</p>
+  </div>
+
+  <div class="reasons">
+    <div class="reason">
+      <span>🌷</span>
+      <h3>Your presence</h3>
+      <p>You make ordinary moments feel special.</p>
+    </div>
+
+    <div class="reason">
+      <span>☁️</span>
+      <h3>Your heart</h3>
+      <p>I appreciate the person you are.</p>
+    </div>
+
+    <div class="reason">
+      <span>🧸</span>
+      <h3>Your little ways</h3>
+      <p>Even your silly habits make me smile.</p>
+    </div>
+
+    <div class="reason">
+      <span>💗</span>
+      <h3>Just being you</h3>
+      <p>You don't need to be anyone else.</p>
+    </div>
+
+    <div class="reason">
+      <span>✨</span>
+      <h3>Your dreams</h3>
+      <p>I love seeing you grow and shine.</p>
+    </div>
+
+    <div class="reason">
+      <span>💌</span>
+      <h3>Our story</h3>
+      <p>I'm happy to keep writing it together.</p>
+    </div>
+  </div>
+
+  <div class="card center">
+    <div class="script">And a million more reasons...</div>
+    <p>that I could never fit into just one page.</p>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section class="page" id="memories">
+  <div class="heading">
+    <div class="eyebrow">little moments, forever treasures</div>
+    <h2>Our little memories</h2>
+    <p>Add your favorite photos here ♡</p>
+  </div>
+
+  <div class="memory">
+    <div class="emoji">📷</div>
+    <h3>Our favorite picture</h3>
+    <p class="muted">Choose a photo from your gallery.</p>
+    <input type="file" accept="image/*" onchange="addPhoto(this,'photo1')">
+    <img id="photo1" class="photo" style="display:none">
+  </div>
+
+  <div class="memory">
+    <div class="emoji">🎞️</div>
+    <h3>Another sweet moment</h3>
+    <p class="muted">A photo that makes you smile.</p>
+    <input type="file" accept="image/*" onchange="addPhoto(this,'photo2')">
+    <img id="photo2" class="photo" style="display:none">
+  </div>
+
+  <div class="card center">
+    <div class="script">Every memory has a place in my heart.</div>
+    <p>Even the ones that seem small.</p>
+  </div>
+</section>
+
+<!-- PROMISES -->
+<section class="page" id="promises">
+  <div class="heading">
+    <div class="eyebrow">a few words I mean</div>
+    <h2>My little promises</h2>
+    <p>Not just words, but things I want to practice.</p>
+  </div>
+
+  <div class="card">
+    <div class="promise">
+      <span>🤍</span>
+      <p><b>I'll listen.</b><br>I'll make room for your thoughts and feelings.</p>
+    </div>
+
+    <div class="promise">
+      <span>🌻</span>
+      <p><b>I'll support you.</b><br>I'll cheer for your goals, big or small.</p>
+    </div>
+
+    <div class="promise">
+      <span>🫶</span>
+      <p><b>I'll communicate.</b><br>I'll try to understand instead of assuming.</p>
+    </div>
+
+    <div class="promise">
+      <span>🌙</span>
+      <p><b>I'll respect you.</b><br>Your feelings, space, and boundaries matter.</p>
+    </div>
+
+    <div class="promise">
+      <span>💗</span>
+      <p><b>I'll keep choosing kindness.</b><br>Even on days that aren't easy.</p>
+    </div>
+  </div>
+
+  <div class="card center">
+    <div class="script">One day at a time, sayang.</div>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section class="page" id="games">
+  <div class="heading">
+    <div class="eyebrow">a little fun for you</div>
+    <h2>Our little playground</h2>
+    <p>Because love should have some fun too!</p>
+  </div>
+
+  <div class="card center">
+    <h2 style="font-family:'Playfair Display',serif">Catch my hearts ♡</h2>
+    <p>Catch as many hearts as you can in 20 seconds!</p>
+    <h3>Score: <span id="score">0</span></h3>
+    <h3>Time: <span id="time">20</span>s</h3>
+
+    <div class="game" id="gameArea">
+      <p id="gameIntro" class="muted">Ready, Zavier?</p>
+    </div>
+
+    <button class="primary" id="gameButton" onclick="startGame()">START PLAYING</button>
+  </div>
+
+  <div class="card center">
+    <h2 style="font-family:'Playfair Display',serif">How well do you know us?</h2>
+    <p>A tiny quiz, just for you.</p>
+
+    <h3 id="quizQuestion">Ready for the quiz?</h3>
+    <div id="quizAnswers"></div>
+    <p id="quizResult"></p>
+    <button class="primary" id="quizButton" onclick="nextQuiz()">START QUIZ</button>
+  </div>
+
+  <div class="card center">
+    <h2 style="font-family:'Playfair Display',serif">One last secret...</h2>
+    <p>There's a little message waiting for you.</p>
+    <button class="primary" onclick="document.getElementById('secret').classList.toggle('open')">
+      UNLOCK SECRET ♡
+    </button>
+    <div class="secret" id="secret">
+      <div style="font-size:40px">💗</div>
+      <div class="script">You're my favorite notification.</div>
+      <p>And one of my favorite parts of every day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<div class="card center">
+  <div class="eyebrow">a soundtrack for our little world</div>
+  <h2 style="font-family:'Playfair Display',serif">A melody for you</h2>
+  <div class="music">
+    <button onclick="toggleMusic()" id="musicButton">▶</button>
+    <div style="text-align:left">
+      <b style="font-size:13px">Little love melody</b>
+      <div class="muted" style="font-size:10px">an original tune ♡</div>
+    </div>
+    <div class="bars" id="bars">
+      <i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+  <p class="muted" style="font-size:10px">Tap play to listen.</p>
+</div>
+
+</main>
+
+<footer>
+  made for you, Zavier ♡
+  <div style="font-family:'DM Sans';font-size:10px;margin-top:10px">
+    in this universe and every little moment.
+  </div>
+</footer>
+
+<script>
+
+// NAVIGATION
+function go(id,btn) {
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(b=>{
+    b.classList.remove('active');
+  });
+
+  if(btn) btn.classList.add('active');
+
+  else {
+    const target=[...document.querySelectorAll('nav button')]
+      .find(b=>b.getAttribute('onclick').includes("'"+id+"'"));
+    if(target) target.classList.add('active');
+  }
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// LETTER
+function toggleLetter() {
+  document.getElementById('loveLetter').classList.toggle('open');
+}
+
+// FLOATING HEARTS
+function floatHeart() {
+  const el=document.createElement('div');
+  el.className='floating';
+  el.textContent=['♡','💗','🌸','💕','✧'][
+    Math.floor(Math.random()*5)
+  ];
+  el.style.left=Math.random()*95+'vw';
+  el.style.fontSize=(18+Math.random()*17)+'px';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),6000);
+}
+
+setInterval(()=>{
+  if(!document.hidden) floatHeart();
+},2600);
+
+// PHOTOS
+function addPhoto(input,id) {
+  const file=input.files[0];
+  if(!file) return;
+
+  if(!file.type.startsWith('image/')) return;
+
+  const reader=new FileReader();
+
+  reader.onload=e=>{
+    const img=document.getElementById(id);
+    img.src=e.target.result;
+    img.style.display='block';
+  };
+
+  reader.readAsDataURL(file);
+}
+
+// HEART GAME
+let score=0;
+let seconds=20;
+let playing=false;
+let spawn=null;
+let timer=null;
+
+function startGame() {
+  if(playing) return;
+
+  playing=true;
+  score=0;
+  seconds=20;
+
+  document.getElementById('score').textContent=score;
+  document.getElementById('time').textContent=seconds;
+  document.getElementById('gameArea').innerHTML='';
+  document.getElementById('gameButton').disabled=true;
+
+  spawn=setInterval(()=>{
+    if(!playing) return;
+
+    const h=document.createElement('span');
+    h.className='fall';
+    h.textContent=['💗','💕','💖','💝'][
+      Math.floor(Math.random()*4)
+    ];
+    h.style.left=Math.random()*85+'%';
+
+    h.onclick=()=>{
+      if(!playing) return;
+      score++;
+      document.getElementById('score').textContent=score;
+      h.remove();
+    };
+
+    document.getElementById('gameArea').appendChild(h);
+    setTimeout(()=>h.remove(),2900);
+
+  },650);
+
+  timer=setInterval(()=>{
+    seconds--;
+    document.getElementById('time').textContent=seconds;
+
+    if(seconds<=0) endGame();
+  },1000);
+}
+
+function endGame() {
+  playing=false;
+  clearInterval(spawn);
+  clearInterval(timer);
+
+  document.getElementById('gameButton').disabled=false;
+  document.getElementById('gameButton').textContent='PLAY AGAIN';
+
+  document.getElementById('gameArea').innerHTML=
+    '<div style="padding:80px 10px;text-align:center"><h2>So sweet! 💗</h2>You caught '+score+' hearts!</div>';
+}
+
+// QUIZ
+const quiz=[
+  {
+    q:"What makes our little world special?",
+    a:["The little moments","The weather","The internet"],
+    right:0
+  },
+  {
+    q:"What do I want you to remember?",
+    a:["You are loved","You must be perfect","Nothing"],
+    right:0
+  },
+  {
+    q:"What's my favorite person?",
+    a:["A random stranger","Zavier, obviously!","A cat"],
+    right:1
+  },
+  {
+    q:"What do I hope for us?",
+    a:["More happy memories","Less talking","No surprises"],
+    right:0
+  }
+];
+
+let qIndex=0;
+let answered=false;
+
+function nextQuiz() {
+  if(answered) {
+    qIndex++;
+    answered=false;
+  }
+
+  if(qIndex>=quiz.length) {
+    document.getElementById('quizQuestion').textContent=
+      'You finished! 💗';
+
+    document.getElementById('quizAnswers').innerHTML=
+      '<div class="script">You did amazing, sayang!</div>';
+
+    document.getElementById('quizResult').textContent=
+      'Sending you a million virtual hugs ♡';
+
+    document.getElementById('quizButton').textContent='PLAY AGAIN';
+    qIndex=-1;
+    return;
+  }
+
+  const q=quiz[qIndex];
+
+  document.getElementById('quizQuestion').textContent=q.q;
+  document.getElementById('quizAnswers').innerHTML='';
+  document.getElementById('quizResult').textContent='';
+  document.getElementById('quizButton').textContent='NEXT QUESTION';
+
+  q.a.forEach((answer,i)=>{
+    const b=document.createElement('button');
+    b.className='quiz-answer';
+    b.textContent=answer;
+
+    b.onclick=()=>{
+      if(answered) return;
+      answered=true;
+
+      document.querySelectorAll('.quiz-answer')
+        .forEach(x=>x.disabled=true);
+
+      document.getElementById('quizResult').textContent=
+        i===q.right?'Correct! You know it! 💗':'Hehe, nice try! 💕';
+    };
+
+    document.getElementById('quizAnswers').appendChild(b);
+  });
+}
+
+// MUSIC
+let audio=null;
+let musicPlaying=false;
+let musicTimer=null;
+let note=0;
+
+const melody=[
+  392,440,523.25,440,
+  349.23,392,440,523.25,
+  587.33,523.25,440,392
+];
+
+function playTone() {
+  if(!audio || audio.state!=='running') return;
+
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
+
+  osc.type='sine';
+  osc.frequency.value=melody[note++%melody.length];
+
+  gain.gain.setValueAtTime(.0001,audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.045,audio.currentTime+.05);
+  gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.5);
+
+  osc.connect(gain);
+  gain.connect(audio.destination);
+
+  osc.start();
+  osc.stop(audio.currentTime+.52);
+}
+
+async function toggleMusic() {
+  const button=document.getElementById('musicButton');
+  const bars=document.getElementById('bars');
+
+  if(musicPlaying) {
+    clearInterval(musicTimer);
+    await audio.suspend();
+
+    musicPlaying=false;
+    button.textContent='▶';
+    bars.classList.remove('playing');
+
+  } else {
+    try {
+      audio=audio||new(
+        window.AudioContext||window.webkitAudioContext
+      )();
+
+      await audio.resume();
+
+      musicPlaying=true;
+      playTone();
+      musicTimer=setInterval(playTone,500);
+
+      button.textContent='Ⅱ';
+      bars.classList.add('playing');
+
+    } catch(error) {
+      alert('Please try again to play the melody.');
+    }
+  }
+}
+
+</script>
+</body>
+</html>
